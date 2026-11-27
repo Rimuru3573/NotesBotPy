@@ -61,8 +61,8 @@ class DataBaseApi():
         return note
 
 
-    async def delete_note(self, name: str):
-        key = await self.session.scalar(select(Note).where(Note.name == name))
+    async def delete_note(self, id: int):
+        key = await self.session.scalar(select(Note).where(Note.id == id))
         try:
             await self.session.delete(key)
         except Exception as error:
@@ -71,7 +71,12 @@ class DataBaseApi():
         await self.session.commit()
 
 
-    async def get_notes_sorted_priority(self, telegram_id: int) -> list[Note]:
+    async def get_notes_sorted_priority(self, telegram_id: int, page: int = 1) -> list[Note]:
+        # Тут переменные лимитов для количества заметок на странице TODO: добавить в env
+        limit = 7
+        offset = (page - 1) * limit
+
+
         user = await self.get_by_id(telegram_id=telegram_id)
         if not user:
             raise UserNotFound()
@@ -79,13 +84,13 @@ class DataBaseApi():
             (Note.priority == Priority.high, 1),
             (Note.priority == Priority.medium, 2),
             (Note.priority == Priority.low, 3),
-        )))
+        )).limit(limit).offset(offset))
 
         return list(notes)
 
 
-    async def get_note(self, name: str) -> Note | None:
-        note = await self.session.scalar(select(Note).where(Note.name == name))
+    async def get_note(self, id: int) -> Note | None:
+        note = await self.session.scalar(select(Note).where(Note.id == id))
         if not note:
             return None
         return note

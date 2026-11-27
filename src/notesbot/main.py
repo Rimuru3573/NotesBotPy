@@ -14,6 +14,7 @@ async def main():
     bot = Bot(token=settings.bot, session=session)
     dp = Dispatcher()
 
+    # TODO: пофиксить логгирование
     log.basicConfig(
         level=log.INFO,
         format="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
