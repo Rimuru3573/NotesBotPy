@@ -1,0 +1,13 @@
+services:
+  bot:
+    build: .
+    image: notesbot
+    container_name: notesbot
+    env_file:
+      - .env
+    environment:
+      DB_URL: sqlite+aiosqlite:////data/database.db
+    volumes:
+      - .logs:/app/logs
+      - ./data:/data
+    restart: unless-stopped

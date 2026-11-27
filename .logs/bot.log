@@ -1,0 +1,1712 @@
+2026-11-26 15:25:26 | INFO     | aiogram.dispatcher | Start polling
+2026-11-26 15:25:26 | INFO     | aiogram.dispatcher | Run polling for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:25:55 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:25:55 | INFO     | aiogram.event | Update id=417510151 is not handled. Duration 13 ms by bot id=8757012600
+2026-11-26 15:25:55 | ERROR    | aiogram.event | Cause exception while process update id=417510151 by bot id=8757012600
+InvalidRequestError: Mapper 'Mapper[Users(users)]' has no property 'note'.  If this property was indicated from other mappers or configure events, ensure registry.configure() has been called.
+Traceback (most recent call last):
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/mapper.py", line 2476, in get_property
+    return self._props[key]
+           ~~~~~~~~~~~^^^^^
+KeyError: 'note'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/fsm/middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/src/notesbot/handlers/handlers.py", line 17, in start
+    await api.create_user(telegram_id=telegram_id)
+  File "/app/src/notesbot/db/db.py", line 34, in create_user
+    user = await self.get_by_id(telegram_id=telegram_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/notesbot/db/db.py", line 27, in get_by_id
+    user = await self.session.scalar(select(Users).where(Users.telegram_id == telegram_id))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/ext/asyncio/session.py", line 721, in scalar
+    return await greenlet_spawn(
+           ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/util/concurrency.py", line 216, in greenlet_spawn
+    result = context.switch(value)
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2616, in scalar
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        **kw,
+        ^^^^^
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2445, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/context.py", line 357, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/sql/elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1705, in _execute_clauseelement
+    elem._compile_w_cache(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        dialect=dialect,
+        ^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        linting=self.dialect.compiler_linting | compiler.WARN_LINTING,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/sql/elements.py", line 734, in _compile_w_cache
+    compiled_sql = self._compiler(
+        dialect,
+    ...<4 lines>...
+        **kw,
+    )
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/sql/elements.py", line 331, in _compiler
+    return dialect.statement_compiler(dialect, self, **kw)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/sql/compiler.py", line 1544, in __init__
+    Compiled.__init__(self, dialect, statement, **kwargs)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/sql/compiler.py", line 937, in __init__
+    self.string = self.process(self.statement, **compile_kwargs)
+                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/sql/compiler.py", line 973, in process
+    return obj._compiler_dispatch(self, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/sql/visitors.py", line 128, in _compiler_dispatch
+    return meth(self, **kw)  # type: ignore[no-any-return]  # noqa: E501
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/sql/compiler.py", line 5203, in visit_select
+    compile_state = select_stmt._compile_state_factory(
+        select_stmt, self, asfrom=asfrom, lateral=lateral, **kwargs
+    )
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/sql/base.py", line 936, in create_for_statement
+    return klass.create_for_statement(statement, compiler, **kw)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/context.py", line 502, in create_for_statement
+    return cls._create_orm_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        cast("Union[Select, FromStatement]", statement),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **kw,
+        ^^^^^
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/context.py", line 1275, in _create_orm_context
+    _QueryEntity.to_compile_state(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<2 lines>...
+        is_current_entities=True,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/context.py", line 2945, in to_compile_state
+    _MapperEntity(
+    ~~~~~~~~~~~~~^
+        compile_state,
+        ^^^^^^^^^^^^^^
+    ...<2 lines>...
+        is_current_entities,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/context.py", line 3025, in __init__
+    entity._post_inspect
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/util/langhelpers.py", line 1455, in __get__
+    obj.__dict__[self.__name__] = result = self.fget(obj)
+                                           ~~~~~~~~~^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/mapper.py", line 2713, in _post_inspect
+    self._check_configure()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/mapper.py", line 2350, in _check_configure
+    _configure_registries({self.registry}, cascade=True)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/mapper.py", line 4307, in _configure_registries
+    registries_configured = list(
+        _do_configure_registries(registries, cascade)
+    )
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/mapper.py", line 4356, in _do_configure_registries
+    mapper._post_configure_properties()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/mapper.py", line 2367, in _post_configure_properties
+    prop.init()
+    ~~~~~~~~~^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/interfaces.py", line 695, in init
+    self.do_init()
+    ~~~~~~~~~~~~^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/relationships.py", line 1729, in do_init
+    self._generate_backref()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/relationships.py", line 2241, in _generate_backref
+    self._add_reverse_property(back_populates)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/relationships.py", line 1661, in _add_reverse_property
+    other = self.mapper.get_property(key, _configure_mappers=False)
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/mapper.py", line 2478, in get_property
+    raise sa_exc.InvalidRequestError(
+    ...<3 lines>...
+    ) from err
+sqlalchemy.exc.InvalidRequestError: Mapper 'Mapper[Users(users)]' has no property 'note'.  If this property was indicated from other mappers or configure events, ensure registry.configure() has been called.
+2026-11-26 15:27:08 | WARNING  | aiogram.dispatcher | Received SIGTERM signal
+2026-11-26 15:27:08 | INFO     | aiogram.dispatcher | Polling stopped for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:27:08 | INFO     | aiogram.dispatcher | Polling stopped
+2026-11-26 15:27:08 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-11-26 15:27:50 | INFO     | aiogram.dispatcher | Start polling
+2026-11-26 15:27:51 | INFO     | aiogram.dispatcher | Run polling for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:28:04 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:28:04 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.telegram_id 
+FROM users 
+WHERE users.telegram_id = ?
+2026-11-26 15:28:04 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00123s] (1353011940,)
+2026-11-26 15:28:04 | INFO     | aiogram.event | Update id=417510152 is not handled. Duration 15 ms by bot id=8757012600
+2026-11-26 15:28:04 | ERROR    | aiogram.event | Cause exception while process update id=417510152 by bot id=8757012600
+OperationalError: (sqlite3.OperationalError) no such table: users
+[SQL: SELECT users.id, users.telegram_id 
+FROM users 
+WHERE users.telegram_id = ?]
+[parameters: (1353011940,)]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+Traceback (most recent call last):
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/connectors/asyncio.py", line 258, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/connectors/asyncio.py", line 412, in _handle_exception
+    self._handle_exception_no_connection(self.dbapi, error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 237, in _handle_exception_no_connection
+    super()._handle_exception_no_connection(dbapi, error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/connectors/asyncio.py", line 409, in _handle_exception_no_connection
+    raise error.with_traceback(exc_info[2])
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/connectors/asyncio.py", line 256, in execute
+    return await_(self._execute_async(operation, parameters))
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/util/concurrency.py", line 171, in await_
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/util/concurrency.py", line 209, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/connectors/asyncio.py", line 279, in _execute_async
+    result = await self._cursor.execute(operation, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/app/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlite3.OperationalError: no such table: users
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/fsm/middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/src/notesbot/handlers/handlers.py", line 17, in start
+    await api.create_user(telegram_id=telegram_id)
+  File "/app/src/notesbot/db/db.py", line 34, in create_user
+    user = await self.get_by_id(telegram_id=telegram_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/notesbot/db/db.py", line 27, in get_by_id
+    user = await self.session.scalar(select(Users).where(Users.telegram_id == telegram_id))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/ext/asyncio/session.py", line 721, in scalar
+    return await greenlet_spawn(
+           ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/util/concurrency.py", line 216, in greenlet_spawn
+    result = context.switch(value)
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2616, in scalar
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        **kw,
+        ^^^^^
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/session.py", line 2445, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/orm/context.py", line 357, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/sql/elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/connectors/asyncio.py", line 258, in execute
+    self._adapt_connection._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/connectors/asyncio.py", line 412, in _handle_exception
+    self._handle_exception_no_connection(self.dbapi, error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 237, in _handle_exception_no_connection
+    super()._handle_exception_no_connection(dbapi, error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/connectors/asyncio.py", line 409, in _handle_exception_no_connection
+    raise error.with_traceback(exc_info[2])
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/connectors/asyncio.py", line 256, in execute
+    return await_(self._execute_async(operation, parameters))
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/util/concurrency.py", line 171, in await_
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/util/concurrency.py", line 209, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/connectors/asyncio.py", line 279, in _execute_async
+    result = await self._cursor.execute(operation, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 40, in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+  File "/app/.venv/lib/python3.14/site-packages/aiosqlite/cursor.py", line 32, in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 160, in _execute
+    return await future
+           ^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiosqlite/core.py", line 63, in _connection_worker_thread
+    result = function()
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: users
+[SQL: SELECT users.id, users.telegram_id 
+FROM users 
+WHERE users.telegram_id = ?]
+[parameters: (1353011940,)]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-11-26 15:29:44 | WARNING  | aiogram.dispatcher | Received SIGTERM signal
+2026-11-26 15:29:44 | INFO     | aiogram.dispatcher | Polling stopped for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:29:44 | INFO     | aiogram.dispatcher | Polling stopped
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("users")
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | PRAGMA temp.table_info("users")
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("note")
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | PRAGMA temp.table_info("note")
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | 
+CREATE TABLE users (
+	id INTEGER NOT NULL, 
+	telegram_id BIGINT NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (telegram_id)
+)
+
+
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | [no key 0.00090s] ()
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | 
+CREATE TABLE note (
+	id INTEGER NOT NULL, 
+	name VARCHAR(64) NOT NULL, 
+	text TEXT NOT NULL, 
+	priority VARCHAR(6) NOT NULL, 
+	parents_id BIGINT NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (name), 
+	FOREIGN KEY(parents_id) REFERENCES users (telegram_id)
+)
+
+
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | [no key 0.00129s] ()
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("users")
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("note")
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:30:22 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:30:22 | INFO     | aiogram.dispatcher | Start polling
+2026-11-26 15:30:22 | INFO     | aiogram.dispatcher | Run polling for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:30:53 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:30:53 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.telegram_id 
+FROM users 
+WHERE users.telegram_id = ?
+2026-11-26 15:30:53 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00130s] (1353011940,)
+2026-11-26 15:30:53 | INFO     | aiogram.event | Update id=417510153 is not handled. Duration 12 ms by bot id=8757012600
+2026-11-26 15:30:53 | ERROR    | aiogram.event | Cause exception while process update id=417510153 by bot id=8757012600
+TypeError: 'NoneType' object can't be awaited
+Traceback (most recent call last):
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/fsm/middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/src/notesbot/handlers/handlers.py", line 17, in start
+    await api.create_user(telegram_id=telegram_id)
+  File "/app/src/notesbot/db/db.py", line 45, in create_user
+    raise error
+  File "/app/src/notesbot/db/db.py", line 43, in create_user
+    await self.session.add(new_user)
+TypeError: 'NoneType' object can't be awaited
+2026-11-26 15:32:25 | WARNING  | aiogram.dispatcher | Received SIGTERM signal
+2026-11-26 15:32:25 | INFO     | aiogram.dispatcher | Polling stopped for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:32:25 | INFO     | aiogram.dispatcher | Polling stopped
+2026-11-26 15:32:44 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:32:44 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("users")
+2026-11-26 15:32:44 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:32:44 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("note")
+2026-11-26 15:32:44 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:32:44 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:32:44 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:32:44 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("users")
+2026-11-26 15:32:44 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:32:44 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("note")
+2026-11-26 15:32:44 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:32:44 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:32:44 | INFO     | aiogram.dispatcher | Start polling
+2026-11-26 15:32:45 | INFO     | aiogram.dispatcher | Run polling for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:32:47 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:32:47 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.telegram_id 
+FROM users 
+WHERE users.telegram_id = ?
+2026-11-26 15:32:47 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00114s] (1353011940,)
+2026-11-26 15:32:47 | INFO     | sqlalchemy.engine.Engine | INSERT INTO users (telegram_id) VALUES (?)
+2026-11-26 15:32:47 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00169s] (1353011940,)
+2026-11-26 15:32:47 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:32:48 | INFO     | aiogram.event | Update id=417510154 is handled. Duration 548 ms by bot id=8757012600
+2026-11-26 15:32:50 | INFO     | aiogram.event | Update id=417510155 is handled. Duration 277 ms by bot id=8757012600
+2026-11-26 15:32:55 | INFO     | aiogram.event | Update id=417510156 is not handled. Duration 0 ms by bot id=8757012600
+2026-11-26 15:32:55 | ERROR    | aiogram.event | Cause exception while process update id=417510156 by bot id=8757012600
+AttributeError: 'Message' object has no attribute 'data'
+Traceback (most recent call last):
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/fsm/middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/src/notesbot/handlers/handlers.py", line 40, in add_note_text
+    await state.update_data(name=message.data)
+                                 ^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/pydantic/main.py", line 1110, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'Message' object has no attribute 'data'. Did you mean: 'date'?
+2026-11-26 15:33:45 | WARNING  | aiogram.dispatcher | Received SIGTERM signal
+2026-11-26 15:33:45 | INFO     | aiogram.dispatcher | Polling stopped for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:33:45 | INFO     | aiogram.dispatcher | Polling stopped
+2026-11-26 15:34:00 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:34:00 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("users")
+2026-11-26 15:34:00 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:34:00 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("note")
+2026-11-26 15:34:00 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:34:00 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:34:00 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:34:00 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("users")
+2026-11-26 15:34:00 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:34:00 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("note")
+2026-11-26 15:34:00 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:34:00 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:34:00 | INFO     | aiogram.dispatcher | Start polling
+2026-11-26 15:34:00 | INFO     | aiogram.dispatcher | Run polling for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:34:02 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:34:02 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.telegram_id 
+FROM users 
+WHERE users.telegram_id = ?
+2026-11-26 15:34:02 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00159s] (1353011940,)
+2026-11-26 15:34:02 | INFO     | aiogram.event | Update id=417510157 is not handled. Duration 11 ms by bot id=8757012600
+2026-11-26 15:34:02 | ERROR    | aiogram.event | Cause exception while process update id=417510157 by bot id=8757012600
+UserExists: 
+Traceback (most recent call last):
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/fsm/middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/src/notesbot/handlers/handlers.py", line 17, in start
+    await api.create_user(telegram_id=telegram_id)
+  File "/app/src/notesbot/db/db.py", line 40, in create_user
+    raise UserExists
+notesbot.errors.UserExists
+2026-11-26 15:35:02 | WARNING  | aiogram.dispatcher | Received SIGTERM signal
+2026-11-26 15:35:02 | INFO     | aiogram.dispatcher | Polling stopped for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:35:02 | INFO     | aiogram.dispatcher | Polling stopped
+2026-11-26 15:35:02 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-11-26 15:35:17 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:35:17 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("users")
+2026-11-26 15:35:17 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:35:17 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("note")
+2026-11-26 15:35:17 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:35:17 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:35:17 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:35:17 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("users")
+2026-11-26 15:35:17 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:35:17 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("note")
+2026-11-26 15:35:17 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:35:17 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:35:17 | INFO     | aiogram.dispatcher | Start polling
+2026-11-26 15:35:19 | INFO     | aiogram.dispatcher | Run polling for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:35:59 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:35:59 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.telegram_id 
+FROM users 
+WHERE users.telegram_id = ?
+2026-11-26 15:35:59 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00125s] (1353011940,)
+2026-11-26 15:35:59 | INFO     | aiogram.event | Update id=417510158 is handled. Duration 467 ms by bot id=8757012600
+2026-11-26 15:36:00 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.telegram_id 
+FROM users 
+WHERE users.telegram_id = ?
+2026-11-26 15:36:00 | INFO     | sqlalchemy.engine.Engine | [cached since 1.653s ago] (1353011940,)
+2026-11-26 15:36:00 | INFO     | aiogram.event | Update id=417510159 is handled. Duration 139 ms by bot id=8757012600
+2026-11-26 15:36:02 | INFO     | aiogram.event | Update id=417510160 is handled. Duration 244 ms by bot id=8757012600
+2026-11-26 15:36:08 | INFO     | aiogram.event | Update id=417510161 is handled. Duration 168 ms by bot id=8757012600
+2026-11-26 15:36:12 | INFO     | aiogram.event | Update id=417510162 is handled. Duration 138 ms by bot id=8757012600
+2026-11-26 15:36:14 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.telegram_id 
+FROM users 
+WHERE users.telegram_id = ?
+2026-11-26 15:36:14 | INFO     | sqlalchemy.engine.Engine | [cached since 15.4s ago] (1353011940,)
+2026-11-26 15:36:14 | INFO     | sqlalchemy.engine.Engine | INSERT INTO note (name, text, priority, parents_id) VALUES (?, ?, ?, ?)
+2026-11-26 15:36:14 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00148s] ('тестовое название', 'тестовый текст', 'high', 1353011940)
+2026-11-26 15:36:14 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:36:14 | INFO     | aiogram.event | Update id=417510163 is not handled. Duration 192 ms by bot id=8757012600
+2026-11-26 15:36:14 | ERROR    | aiogram.event | Cause exception while process update id=417510163 by bot id=8757012600
+AttributeError: 'tuple' object has no attribute 'format'
+Traceback (most recent call last):
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/fsm/middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/src/notesbot/handlers/handlers.py", line 72, in add_note_lastest
+    text = LEXICON["add_note_latest"].format(name=note.name, text=note.text, priority=note.priority)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute 'format'
+2026-11-26 15:36:34 | WARNING  | aiogram.dispatcher | Received SIGTERM signal
+2026-11-26 15:36:34 | INFO     | aiogram.dispatcher | Polling stopped for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:36:34 | INFO     | aiogram.dispatcher | Polling stopped
+2026-11-26 15:36:59 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:36:59 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("users")
+2026-11-26 15:36:59 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:36:59 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("note")
+2026-11-26 15:36:59 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:36:59 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:36:59 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:36:59 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("users")
+2026-11-26 15:36:59 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:36:59 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("note")
+2026-11-26 15:36:59 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:36:59 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:36:59 | INFO     | aiogram.dispatcher | Start polling
+2026-11-26 15:37:00 | INFO     | aiogram.dispatcher | Run polling for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:37:02 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:37:02 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.telegram_id 
+FROM users 
+WHERE users.telegram_id = ?
+2026-11-26 15:37:02 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00196s] (1353011940,)
+2026-11-26 15:37:02 | INFO     | aiogram.event | Update id=417510164 is handled. Duration 455 ms by bot id=8757012600
+2026-11-26 15:37:04 | INFO     | aiogram.event | Update id=417510165 is handled. Duration 396 ms by bot id=8757012600
+2026-11-26 15:37:09 | INFO     | aiogram.event | Update id=417510166 is handled. Duration 223 ms by bot id=8757012600
+2026-11-26 15:37:10 | INFO     | aiogram.event | Update id=417510167 is handled. Duration 142 ms by bot id=8757012600
+2026-11-26 15:37:11 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.telegram_id 
+FROM users 
+WHERE users.telegram_id = ?
+2026-11-26 15:37:11 | INFO     | sqlalchemy.engine.Engine | [cached since 9.8s ago] (1353011940,)
+2026-11-26 15:37:11 | INFO     | sqlalchemy.engine.Engine | INSERT INTO note (name, text, priority, parents_id) VALUES (?, ?, ?, ?)
+2026-11-26 15:37:11 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00183s] ('test', 'test', 'high', 1353011940)
+2026-11-26 15:37:11 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:37:12 | INFO     | aiogram.event | Update id=417510168 is handled. Duration 309 ms by bot id=8757012600
+2026-11-26 15:37:14 | INFO     | aiogram.event | Update id=417510169 is not handled. Duration 0 ms by bot id=8757012600
+2026-11-26 15:37:14 | ERROR    | aiogram.event | Cause exception while process update id=417510169 by bot id=8757012600
+TypeError: 'method' object can't be awaited
+Traceback (most recent call last):
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/fsm/middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/src/notesbot/handlers/handlers.py", line 28, in back_to_start
+    await callback.answer
+TypeError: 'method' object can't be awaited
+2026-11-26 15:37:26 | WARNING  | aiogram.dispatcher | Received SIGTERM signal
+2026-11-26 15:37:26 | INFO     | aiogram.dispatcher | Polling stopped for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:37:26 | INFO     | aiogram.dispatcher | Polling stopped
+2026-11-26 15:37:44 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:37:44 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("users")
+2026-11-26 15:37:44 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:37:44 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("note")
+2026-11-26 15:37:44 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:37:44 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:37:44 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:37:44 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("users")
+2026-11-26 15:37:44 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:37:44 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("note")
+2026-11-26 15:37:44 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:37:44 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:37:44 | INFO     | aiogram.dispatcher | Start polling
+2026-11-26 15:37:45 | INFO     | aiogram.dispatcher | Run polling for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:37:48 | INFO     | aiogram.event | Update id=417510170 is handled. Duration 538 ms by bot id=8757012600
+2026-11-26 15:37:49 | INFO     | aiogram.event | Update id=417510171 is handled. Duration 382 ms by bot id=8757012600
+2026-11-26 15:37:53 | INFO     | aiogram.event | Update id=417510172 is handled. Duration 213 ms by bot id=8757012600
+2026-11-26 15:37:55 | INFO     | aiogram.event | Update id=417510173 is handled. Duration 175 ms by bot id=8757012600
+2026-11-26 15:37:56 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:37:56 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.telegram_id 
+FROM users 
+WHERE users.telegram_id = ?
+2026-11-26 15:37:56 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00154s] (1353011940,)
+2026-11-26 15:37:56 | INFO     | sqlalchemy.engine.Engine | INSERT INTO note (name, text, priority, parents_id) VALUES (?, ?, ?, ?)
+2026-11-26 15:37:56 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00145s] ('test', 'test', 'high', 1353011940)
+2026-11-26 15:37:56 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-11-26 15:37:56 | INFO     | aiogram.event | Update id=417510174 is not handled. Duration 254 ms by bot id=8757012600
+2026-11-26 15:37:56 | ERROR    | aiogram.event | Cause exception while process update id=417510174 by bot id=8757012600
+UnboundLocalError: cannot access local variable 'note' where it is not associated with a value
+Traceback (most recent call last):
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/fsm/middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/src/notesbot/handlers/handlers.py", line 72, in add_note_lastest
+    text = LEXICON["add_note_latest"].format(name=note.name, text=note.text, priority=note.priority)
+                                                  ^^^^
+UnboundLocalError: cannot access local variable 'note' where it is not associated with a value
+2026-11-26 15:38:09 | INFO     | aiogram.event | Update id=417510175 is handled. Duration 327 ms by bot id=8757012600
+2026-11-26 15:38:10 | INFO     | aiogram.event | Update id=417510176 is handled. Duration 277 ms by bot id=8757012600
+2026-11-26 15:38:14 | INFO     | aiogram.event | Update id=417510177 is handled. Duration 137 ms by bot id=8757012600
+2026-11-26 15:38:17 | INFO     | aiogram.event | Update id=417510178 is handled. Duration 230 ms by bot id=8757012600
+2026-11-26 15:38:19 | INFO     | aiogram.event | Update id=417510179 is not handled. Duration 236 ms by bot id=8757012600
+2026-11-26 15:38:19 | ERROR    | aiogram.event | Cause exception while process update id=417510179 by bot id=8757012600
+UnboundLocalError: cannot access local variable 'note' where it is not associated with a value
+Traceback (most recent call last):
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/fsm/middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/src/notesbot/handlers/handlers.py", line 72, in add_note_lastest
+    text = LEXICON["add_note_latest"].format(name=note.name, text=note.text, priority=note.priority)
+                                                  ^^^^
+UnboundLocalError: cannot access local variable 'note' where it is not associated with a value
+2026-11-26 15:39:12 | WARNING  | aiogram.dispatcher | Received SIGTERM signal
+2026-11-26 15:39:12 | INFO     | aiogram.dispatcher | Polling stopped for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:39:12 | INFO     | aiogram.dispatcher | Polling stopped
+2026-11-26 15:39:29 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:39:29 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("users")
+2026-11-26 15:39:29 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:39:29 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("note")
+2026-11-26 15:39:29 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:39:29 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:39:29 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:39:29 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("users")
+2026-11-26 15:39:29 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:39:29 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("note")
+2026-11-26 15:39:29 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:39:29 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:39:29 | INFO     | aiogram.dispatcher | Start polling
+2026-11-26 15:39:30 | INFO     | aiogram.dispatcher | Run polling for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:39:32 | INFO     | aiogram.event | Update id=417510180 is handled. Duration 563 ms by bot id=8757012600
+2026-11-26 15:39:34 | INFO     | aiogram.event | Update id=417510181 is handled. Duration 359 ms by bot id=8757012600
+2026-11-26 15:39:38 | INFO     | aiogram.event | Update id=417510182 is handled. Duration 218 ms by bot id=8757012600
+2026-11-26 15:39:39 | INFO     | aiogram.event | Update id=417510183 is handled. Duration 183 ms by bot id=8757012600
+2026-11-26 15:39:40 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:39:40 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.telegram_id 
+FROM users 
+WHERE users.telegram_id = ?
+2026-11-26 15:39:40 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00116s] (1353011940,)
+2026-11-26 15:39:40 | INFO     | sqlalchemy.engine.Engine | INSERT INTO note (name, text, priority, parents_id) VALUES (?, ?, ?, ?)
+2026-11-26 15:39:40 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00192s] ('test', 'test', 'medium', 1353011940)
+2026-11-26 15:39:40 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-11-26 15:39:41 | INFO     | aiogram.event | Update id=417510184 is not handled. Duration 369 ms by bot id=8757012600
+2026-11-26 15:39:41 | ERROR    | aiogram.event | Cause exception while process update id=417510184 by bot id=8757012600
+UnboundLocalError: cannot access local variable 'text' where it is not associated with a value
+Traceback (most recent call last):
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/fsm/middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/src/notesbot/handlers/handlers.py", line 72, in add_note_lastest
+    text = LEXICON["add_note_latest"].format(name=name, text=text, priority=priority)
+                                                             ^^^^
+UnboundLocalError: cannot access local variable 'text' where it is not associated with a value
+2026-11-26 15:39:42 | INFO     | aiogram.event | Update id=417510185 is handled. Duration 272 ms by bot id=8757012600
+2026-11-26 15:39:42 | INFO     | aiogram.event | Update id=417510186 is handled. Duration 248 ms by bot id=8757012600
+2026-11-26 15:39:44 | INFO     | aiogram.event | Update id=417510187 is handled. Duration 292 ms by bot id=8757012600
+2026-11-26 15:39:45 | INFO     | aiogram.event | Update id=417510188 is handled. Duration 263 ms by bot id=8757012600
+2026-11-26 15:40:34 | WARNING  | aiogram.dispatcher | Received SIGTERM signal
+2026-11-26 15:40:34 | INFO     | aiogram.dispatcher | Polling stopped for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:40:34 | INFO     | aiogram.dispatcher | Polling stopped
+2026-11-26 15:40:53 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:40:53 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("users")
+2026-11-26 15:40:53 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:40:53 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("note")
+2026-11-26 15:40:53 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:40:53 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:40:53 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:40:53 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("users")
+2026-11-26 15:40:53 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:40:53 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("note")
+2026-11-26 15:40:53 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:40:53 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:40:53 | INFO     | aiogram.dispatcher | Start polling
+2026-11-26 15:40:54 | INFO     | aiogram.dispatcher | Run polling for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:41:00 | INFO     | aiogram.event | Update id=417510189 is handled. Duration 565 ms by bot id=8757012600
+2026-11-26 15:41:01 | INFO     | aiogram.event | Update id=417510190 is handled. Duration 259 ms by bot id=8757012600
+2026-11-26 15:41:03 | INFO     | aiogram.event | Update id=417510191 is handled. Duration 190 ms by bot id=8757012600
+2026-11-26 15:41:05 | INFO     | aiogram.event | Update id=417510192 is handled. Duration 285 ms by bot id=8757012600
+2026-11-26 15:41:07 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:41:07 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.telegram_id 
+FROM users 
+WHERE users.telegram_id = ?
+2026-11-26 15:41:07 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00124s] (1353011940,)
+2026-11-26 15:41:07 | INFO     | sqlalchemy.engine.Engine | INSERT INTO note (name, text, priority, parents_id) VALUES (?, ?, ?, ?)
+2026-11-26 15:41:07 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00105s] ('test', 'test', 'medium', 1353011940)
+2026-11-26 15:41:07 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-11-26 15:41:07 | INFO     | aiogram.event | Update id=417510193 is not handled. Duration 276 ms by bot id=8757012600
+2026-11-26 15:41:07 | ERROR    | aiogram.event | Cause exception while process update id=417510193 by bot id=8757012600
+UnboundLocalError: cannot access local variable 'text' where it is not associated with a value
+Traceback (most recent call last):
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/fsm/middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/src/notesbot/handlers/handlers.py", line 77, in add_note_lastest
+    text = LEXICON["add_note_latest"].format(name=name, text=text, priority=priority)
+                                                             ^^^^
+UnboundLocalError: cannot access local variable 'text' where it is not associated with a value
+2026-11-26 15:41:08 | INFO     | aiogram.event | Update id=417510194 is handled. Duration 267 ms by bot id=8757012600
+2026-11-26 15:41:09 | INFO     | aiogram.event | Update id=417510195 is handled. Duration 250 ms by bot id=8757012600
+2026-11-26 15:41:15 | INFO     | aiogram.event | Update id=417510196 is handled. Duration 305 ms by bot id=8757012600
+2026-11-26 15:41:18 | INFO     | aiogram.event | Update id=417510197 is handled. Duration 212 ms by bot id=8757012600
+2026-11-26 15:41:20 | INFO     | aiogram.event | Update id=417510198 is not handled. Duration 356 ms by bot id=8757012600
+2026-11-26 15:41:20 | ERROR    | aiogram.event | Cause exception while process update id=417510198 by bot id=8757012600
+UnboundLocalError: cannot access local variable 'text' where it is not associated with a value
+Traceback (most recent call last):
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/fsm/middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/src/notesbot/handlers/handlers.py", line 77, in add_note_lastest
+    text = LEXICON["add_note_latest"].format(name=name, text=text, priority=priority)
+                                                             ^^^^
+UnboundLocalError: cannot access local variable 'text' where it is not associated with a value
+2026-11-26 15:41:22 | INFO     | aiogram.event | Update id=417510199 is handled. Duration 244 ms by bot id=8757012600
+2026-11-26 15:41:33 | INFO     | aiogram.event | Update id=417510200 is handled. Duration 430 ms by bot id=8757012600
+2026-11-26 15:41:37 | INFO     | aiogram.event | Update id=417510201 is handled. Duration 169 ms by bot id=8757012600
+2026-11-26 15:41:39 | INFO     | aiogram.event | Update id=417510202 is handled. Duration 144 ms by bot id=8757012600
+2026-11-26 15:41:41 | INFO     | aiogram.event | Update id=417510203 is not handled. Duration 340 ms by bot id=8757012600
+2026-11-26 15:41:41 | ERROR    | aiogram.event | Cause exception while process update id=417510203 by bot id=8757012600
+UnboundLocalError: cannot access local variable 'text' where it is not associated with a value
+Traceback (most recent call last):
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/middlewares/user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/fsm/middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/aiogram/dispatcher/event/handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/src/notesbot/handlers/handlers.py", line 77, in add_note_lastest
+    text = LEXICON["add_note_latest"].format(name=name, text=text, priority=priority)
+                                                             ^^^^
+UnboundLocalError: cannot access local variable 'text' where it is not associated with a value
+2026-11-26 15:41:53 | WARNING  | aiogram.dispatcher | Received SIGTERM signal
+2026-11-26 15:41:53 | INFO     | aiogram.dispatcher | Polling stopped for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:41:53 | INFO     | aiogram.dispatcher | Polling stopped
+2026-11-26 15:42:14 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:42:14 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("users")
+2026-11-26 15:42:14 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:42:14 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("note")
+2026-11-26 15:42:14 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:42:14 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:42:14 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:42:14 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("users")
+2026-11-26 15:42:14 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:42:14 | INFO     | sqlalchemy.engine.Engine | PRAGMA main.table_info("note")
+2026-11-26 15:42:14 | INFO     | sqlalchemy.engine.Engine | [raw sql] ()
+2026-11-26 15:42:14 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:42:14 | INFO     | aiogram.dispatcher | Start polling
+2026-11-26 15:42:15 | INFO     | aiogram.dispatcher | Run polling for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:42:18 | INFO     | aiogram.event | Update id=417510204 is handled. Duration 544 ms by bot id=8757012600
+2026-11-26 15:42:19 | INFO     | aiogram.event | Update id=417510205 is handled. Duration 355 ms by bot id=8757012600
+2026-11-26 15:42:22 | INFO     | aiogram.event | Update id=417510206 is handled. Duration 137 ms by bot id=8757012600
+2026-11-26 15:42:23 | INFO     | aiogram.event | Update id=417510207 is handled. Duration 153 ms by bot id=8757012600
+2026-11-26 15:42:25 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:42:25 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.telegram_id 
+FROM users 
+WHERE users.telegram_id = ?
+2026-11-26 15:42:25 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00191s] (1353011940,)
+2026-11-26 15:42:25 | INFO     | sqlalchemy.engine.Engine | INSERT INTO note (name, text, priority, parents_id) VALUES (?, ?, ?, ?)
+2026-11-26 15:42:25 | INFO     | sqlalchemy.engine.Engine | [generated in 0.00128s] ('asdjasd', 'asdbjjafs', 'low', 1353011940)
+2026-11-26 15:42:25 | INFO     | sqlalchemy.engine.Engine | COMMIT
+2026-11-26 15:42:25 | INFO     | aiogram.event | Update id=417510208 is handled. Duration 319 ms by bot id=8757012600
+2026-11-26 15:42:35 | INFO     | aiogram.event | Update id=417510209 is handled. Duration 370 ms by bot id=8757012600
+2026-11-26 15:42:36 | INFO     | aiogram.event | Update id=417510210 is handled. Duration 244 ms by bot id=8757012600
+2026-11-26 15:42:39 | INFO     | aiogram.event | Update id=417510211 is handled. Duration 195 ms by bot id=8757012600
+2026-11-26 15:42:40 | INFO     | aiogram.event | Update id=417510212 is handled. Duration 133 ms by bot id=8757012600
+2026-11-26 15:42:41 | INFO     | sqlalchemy.engine.Engine | BEGIN (implicit)
+2026-11-26 15:42:41 | INFO     | sqlalchemy.engine.Engine | SELECT users.id, users.telegram_id 
+FROM users 
+WHERE users.telegram_id = ?
+2026-11-26 15:42:41 | INFO     | sqlalchemy.engine.Engine | [cached since 16.08s ago] (1353011940,)
+2026-11-26 15:42:41 | INFO     | sqlalchemy.engine.Engine | INSERT INTO note (name, text, priority, parents_id) VALUES (?, ?, ?, ?)
+2026-11-26 15:42:41 | INFO     | sqlalchemy.engine.Engine | [cached since 16.08s ago] ('test', 'test', 'high', 1353011940)
+2026-11-26 15:42:41 | INFO     | sqlalchemy.engine.Engine | ROLLBACK
+2026-11-26 15:42:41 | INFO     | aiogram.event | Update id=417510213 is handled. Duration 437 ms by bot id=8757012600
+2026-11-26 15:43:09 | WARNING  | aiogram.dispatcher | Received SIGTERM signal
+2026-11-26 15:43:09 | INFO     | aiogram.dispatcher | Polling stopped for bot @notes3573bot id=8757012600 - 'notesBot'
+2026-11-26 15:43:09 | INFO     | aiogram.dispatcher | Polling stopped

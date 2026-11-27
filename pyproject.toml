@@ -1,0 +1,23 @@
+[project]
+name = "notesbot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "rimuru3573", email = "volokitin11@internet.ru" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "aiogram>=3.34.0",
+    "aiohttp-socks>=0.12.0",
+    "aiosqlite>=0.22.1",
+    "pydantic-settings>=2.16.3",
+    "sqlalchemy[asyncio]>=2.1.9",
+]
+
+[project.scripts]
+notesbot = "notesbot:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
